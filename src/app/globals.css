@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+:root {
+  --ink-bg: #0c0e13;
+  --ink-surface: #13151d;
+  --ink-surface-raised: #181b25;
+  --ink-hairline: #262a37;
+  --ink-hairline-soft: #1c1f29;
+  --ink-text: #edeef2;
+  --ink-text-dim: #8b90a3;
+  --ink-text-faint: #565b6b;
+
+  --stamp-amber: #c99a46;
+  --stamp-amber-bright: #e0b968;
+  --stamp-teal: #4fb6ae;
+  --stamp-teal-bright: #6ed3ca;
+  --stamp-red: #c2604f;
+
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+@theme inline {
+  --color-background: var(--ink-bg);
+  --color-foreground: var(--ink-text);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-mono);
+  --font-sans: var(--font-sans);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background: var(--ink-bg);
+  color: var(--ink-text);
+  font-family: var(--font-sans);
+}
+
+body {
+  background-image:
+    radial-gradient(ellipse 60% 40% at 15% 0%, rgba(201, 154, 70, 0.06), transparent),
+    radial-gradient(ellipse 50% 35% at 100% 10%, rgba(79, 182, 174, 0.05), transparent);
+}
+
+::selection {
+  background: var(--stamp-amber);
+  color: #0c0e13;
+}
+
+/* Perforated ticket edge for outstanding-item cards */
+.perf-edge {
+  position: relative;
+}
+.perf-edge::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background-image: radial-gradient(
+    circle,
+    var(--ink-bg) 2.5px,
+    transparent 2.5px
+  );
+  background-size: 1px 14px;
+  background-repeat: repeat-y;
+}
+
+@keyframes stamp-in {
+  0% {
+    opacity: 0;
+    transform: scale(1.4) rotate(-8deg);
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-8deg);
+  }
+}
+.stamp-anim {
+  animation: stamp-in 0.35s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stamp-anim {
+    animation: none;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--ink-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--ink-hairline);
+  border-radius: 6px;
+}
